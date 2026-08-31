@@ -16,10 +16,26 @@
   let speechRate = 1.0;
   let voiceName = '';
   let stepfunKey = '';
-  let stepfunVoice = 'linjiajiejie';
+  let stepfunVoice = 'livelybreezy-female';
   let openaiKey = '';
   let openaiBaseUrl = 'https://api.openai.com/v1';
   let openaiVoice = 'cove';
+
+  const STEPFUN_VOICE_MAP = {
+    'linjiajiejie': 'livelybreezy-female',
+    'yuanye': 'calmcomposed-male',
+    'haofeng': 'magneticbaritone-male',
+    'boyuan': 'clearbright-male',
+    'yiting': 'elegantgentle-female',
+    'yunjian': 'calmcomposed-male',
+    'meiying': 'vibrantcheerful-female'
+  };
+
+  function getValidStepfunVoice(voice) {
+    if (STEPFUN_VOICE_MAP[voice]) return STEPFUN_VOICE_MAP[voice];
+    if (voice && voice.includes('-')) return voice;
+    return 'livelybreezy-female';
+  }
 
   function loadSettings(cb) {
     chrome.storage.sync.get([
@@ -31,7 +47,7 @@
       if (items.speechRate) speechRate = parseFloat(items.speechRate);
       if (items.voiceName) voiceName = items.voiceName;
       if (items.stepfunKey) stepfunKey = items.stepfunKey;
-      if (items.stepfunVoice) stepfunVoice = items.stepfunVoice;
+      if (items.stepfunVoice) stepfunVoice = getValidStepfunVoice(items.stepfunVoice);
       if (items.openaiKey) openaiKey = items.openaiKey;
       if (items.openaiBaseUrl) openaiBaseUrl = items.openaiBaseUrl.replace(/\/+$/, '');
       if (items.openaiVoice) openaiVoice = items.openaiVoice;
@@ -242,7 +258,7 @@
           body: JSON.stringify({
             model: 'stepaudio-2.5-tts',
             input: item.text,
-            voice: stepfunVoice || 'linjiajiejie',
+            voice: getValidStepfunVoice(stepfunVoice),
             response_format: 'mp3',
             speed: speechRate
           })
