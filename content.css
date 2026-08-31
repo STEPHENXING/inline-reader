@@ -1,0 +1,65 @@
+/* In-Line Highlight Style matching user screenshot */
+.inline-tts-highlight-span {
+  background-color: rgba(255, 237, 213, 0.85) !important;
+  border-left: 4px solid #f97316 !important;
+  border-radius: 3px !important;
+  padding: 2px 4px !important;
+  box-shadow: 0 1px 3px rgba(249, 115, 22, 0.2) !important;
+  transition: background-color 0.2s ease, border-left 0.2s ease !important;
+  display: inline !important;
+}
+
+/* Floating Player Bar */
+#inline-tts-floating-bar {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 9999999;
+  background: #1e293b;
+  color: #f8fafc;
+  padding: 10px 16px;
+  border-radius: 30px;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3), 0 8px 10px -6px rgba(0, 0, 0, 0.2);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 13px;
+  user-select: none;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(8px);
+}
+
+#inline-tts-floating-bar button {
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  border: none;
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  transition: all 0.15s ease;
+}
+
+#inline-tts-floating-bar button:hover {
+  background: #f97316;
+  transform: scale(1.08);
+}
+
+#inline-tts-floating-bar .tts-status {
+  max-width: 160px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 12px;
+  color: #cbd5e1;
+}
+
+#inline-tts-floating-bar input[type="range"] {
+  width: 60px;
+  accent-color: #f97316;
+}

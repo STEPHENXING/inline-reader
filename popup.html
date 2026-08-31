@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <style>
+    body {
+      width: 290px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      margin: 0;
+      padding: 16px;
+      background: #0f172a;
+      color: #f8fafc;
+    }
+    h3 {
+      margin: 0 0 12px 0;
+      font-size: 15px;
+      color: #f97316;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 8px;
+      border: none;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.2s;
+    }
+    .btn-primary {
+      background: #f97316;
+      color: white;
+    }
+    .btn-primary:hover {
+      background: #ea580c;
+    }
+    .btn-secondary {
+      background: #0284c7;
+      color: white;
+    }
+    .btn-secondary:hover {
+      background: #0369a1;
+    }
+    .btn-danger {
+      background: #334155;
+      color: #f87171;
+    }
+    .btn-danger:hover {
+      background: #dc2626;
+      color: white;
+    }
+    .form-group {
+      margin-bottom: 10px;
+    }
+    label {
+      display: block;
+      font-size: 11px;
+      color: #94a3b8;
+      margin-bottom: 4px;
+    }
+    select, input {
+      width: 100%;
+      padding: 6px;
+      border-radius: 4px;
+      border: 1px solid #334155;
+      background: #1e293b;
+      color: #f8fafc;
+      font-size: 12px;
+      box-sizing: border-box;
+    }
+    .engine-section {
+      border-top: 1px dashed #334155;
+      padding-top: 10px;
+      margin-top: 10px;
+    }
+    .hint {
+      font-size: 11px;
+      color: #64748b;
+      margin-top: 12px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <h3>🔊 原位高亮朗读器</h3>
+  
+  <button id="btn-start" class="btn btn-primary">▶ 全文原位朗读 (Alt + R)</button>
+  <button id="btn-read-selection" class="btn btn-secondary">📖 朗读选中内容</button>
+  <button id="btn-start-selection" class="btn btn-secondary" style="background: #059669;">🎯 从选中位置开始往下读</button>
+  <button id="btn-stop" class="btn btn-danger">✕ 停止朗读</button>
+
+  <div class="form-group" style="margin-top: 10px;">
+    <label for="engine-type">朗读引擎选择：</label>
+    <select id="engine-type">
+      <option value="stepfun">阶跃星辰 StepFun TTS (超高品质音色)</option>
+      <option value="openai">OpenAI TTS (Cove/Alloy/Onyx 等)</option>
+      <option value="webSpeech">系统免费音色 (Web Speech API)</option>
+    </select>
+  </div>
+
+  <!-- StepFun Box -->
+  <div id="stepfun-box" class="engine-section">
+    <div class="form-group">
+      <label for="stepfun-voice">阶跃星辰精品音色：</label>
+      <select id="stepfun-voice">
+        <option value="linjiajiejie">邻家姐姐 (自然温暖自然女声)</option>
+        <option value="yuanye">原野 (自然沉稳男声)</option>
+        <option value="haofeng">浩峰 (阳光青年男声)</option>
+        <option value="boyuan">博远 (成熟播音男声)</option>
+        <option value="yiting">依婷 (温柔亲切女声)</option>
+        <option value="yunjian">云剑 (磁性男声)</option>
+        <option value="meiying">魅影 (御姐音色)</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label for="stepfun-key">StepFun API Key：</label>
+      <input type="password" id="stepfun-key" placeholder="请输入 StepFun API Key">
+    </div>
+  </div>
+
+  <!-- OpenAI Box -->
+  <div id="openai-box" class="engine-section" style="display: none;">
+    <div class="form-group">
+      <label for="openai-voice">OpenAI 音色：</label>
+      <select id="openai-voice">
+        <option value="cove">Cove (ChatGPT 极度自然温暖男声)</option>
+        <option value="alloy">Alloy (中性平衡自然声)</option>
+        <option value="echo">Echo (沉稳男声)</option>
+        <option value="fable">Fable (叙事腔男声)</option>
+        <option value="onyx">Onyx (深沉低音男声)</option>
+        <option value="nova">Nova (活泼女声)</option>
+        <option value="shimmer">Shimmer (空灵女声)</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label for="openai-key">OpenAI API Key：</label>
+      <input type="password" id="openai-key" placeholder="sk-...">
+    </div>
+  </div>
+
+  <!-- WebSpeech Box -->
+  <div id="web-speech-box" class="engine-section" style="display: none;">
+    <div class="form-group">
+      <label for="voice-select">系统音色：</label>
+      <select id="voice-select">
+        <option value="">加载中...</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="form-group">
+    <label for="speed-range">朗读语速 (<span id="speed-val">1.0</span>x)：</label>
+    <input type="range" id="speed-range" min="0.5" max="2.0" step="0.25" value="1.0">
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
